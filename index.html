@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>CR Digital Marketing - Transformamos tu presencia digital en resultados reales</title>
+    <meta name="description" content="Agencia de marketing digital con soluciones integrales usando IA y automatización. Diseño web, publicidad, branding y más para impulsar tu negocio.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <!-- Swiper.js para carrusel de servicios -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body class="bg-dark-bg text-gray-100">
+    <div class="announcement-bar" id="announcementBar">
+        <p class="text-sm font-medium">🎉 Consulta Gratis - <a href="#contacto" class="underline font-bold">Agenda ahora</a></p>
+        <button class="close-announcement" id="closeAnnouncement">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+
+    <header class="sticky top-0 z-50 glass-nav backdrop-blur-xl border-b border-white/10">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#inicio" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center overflow-hidden">
+                        <!-- Imagen del logo -->
+                        <img id="nav-logo-img"
+                             src=""
+                             alt="Logo CR Digital"
+                             class="w-full h-full object-cover hidden">
+                
+                        <!-- Texto de respaldo si no hay logo -->
+                        <span id="nav-logo-fallback" class="text-white font-bold text-lg">
+                            CR
+                        </span>
+                    </div>
+                
+                    <!-- Nombre de la marca -->
+                    <span class="text-xl font-bold" id="nav-brand">CR Digital Marketing</span>
+                </a>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="nav-link font-medium">Inicio</a>
+                    <a href="#servicios" class="nav-link font-medium">Servicios</a>
+                    <a href="#portafolio" class="nav-link font-medium">Portafolio</a>
+                    <a href="#planes" class="nav-link font-medium">Planes</a>
+                    <a href="#nosotros" class="nav-link font-medium">Nosotros</a>
+                    <a href="#testimonios" class="nav-link font-medium">Testimonios</a>
+                    <a href="#blog" class="nav-link font-medium">Blog</a>
+                    <a href="#contacto" class="nav-link font-medium">Contacto</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="#contacto" class="btn-primary px-4 py-2 rounded-lg font-medium header-cta-button">Presupuesto Gratis</a>
+                    <button class="md:hidden" id="mobileMenuButton">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="md:hidden hidden" id="mobileMenu">
+                <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+                <div class="mobile-menu-content">
+                    <div class="mobile-menu-header">
+                        <span class="text-xl font-bold">Menú</span>
+                        <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
+                            <i data-lucide="x"></i>
+                        </button>
+                    </div>
+                    <nav class="mobile-menu-nav">
+                        <a href="#inicio" class="mobile-menu-link">
+                            <i data-lucide="home" class="mobile-menu-icon"></i>
+                            <span>Inicio</span>
+                        </a>
+                        <a href="#servicios" class="mobile-menu-link">
+                            <i data-lucide="briefcase" class="mobile-menu-icon"></i>
+                            <span>Servicios</span>
+                        </a>
+                        <a href="#portafolio" class="mobile-menu-link">
+                            <i data-lucide="folder-open" class="mobile-menu-icon"></i>
+                            <span>Portafolio</span>
+                        </a>
+                        <a href="#planes" class="mobile-menu-link">
+                            <i data-lucide="package" class="mobile-menu-icon"></i>
+                            <span>Planes</span>
+                        </a>
+                        <a href="#nosotros" class="mobile-menu-link">
+                            <i data-lucide="users" class="mobile-menu-icon"></i>
+                            <span>Nosotros</span>
+                        </a>
+                        <a href="#testimonios" class="mobile-menu-link">
+                            <i data-lucide="message-square" class="mobile-menu-icon"></i>
+                            <span>Testimonios</span>
+                        </a>
+                        <a href="#blog" class="mobile-menu-link">
+                            <i data-lucide="book-open" class="mobile-menu-icon"></i>
+                            <span>Blog</span>
+                        </a>
+                        <a href="#contacto" class="mobile-menu-link mobile-menu-cta">
+                            <i data-lucide="phone" class="mobile-menu-icon"></i>
+                            <span>Contacto</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero-section min-h-screen flex items-center justify-center relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientHero" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientHero)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientHero)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <!-- Efecto de luz de fondo -->
+        <div class="hero-glow"></div>
+        <div class="hero-glow-secondary"></div>
+        
+        <!-- Video de fondo del hero -->
+        <video id="hero-video" class="hero-video-bg" autoplay muted loop playsinline>
+            <source id="hero-video-source" src="" type="video/mp4">
+            Tu navegador no soporta videos HTML5.
+        </video>
+        
+        <div class="container mx-auto px-6 py-20 relative z-10">
+            <!-- Banner Superior (Imagen o Video) -->
+            <div id="hero-top-banner-container" class="mb-8 relative rounded-2xl overflow-hidden hidden">
+                <!-- Contenedor para video -->
+                <div id="hero-top-banner-video" class="hidden">
+                    <video id="hero-top-banner-video-element" class="w-full" autoplay muted loop playsinline>
+                        <source id="hero-top-banner-video-source" src="" type="video/mp4">
+                        Tu navegador no soporta videos HTML5.
+                    </video>
+                </div>
+                <!-- Contenedor para imagen -->
+                <div id="hero-top-banner-image" class="hidden">
+                    <img id="hero-top-banner-image-element" src="" alt="Banner superior" class="w-full">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Columna izquierda: Hero Content -->
+                <div class="text-left lg:text-left" data-aos="fade-right">
+                    <!-- Badge animado -->
+                    <div class="workflow-badge mb-6" data-aos="zoom-in" style="display: inline-block;">
+                        <div class="workflow-badge-inner">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            <span class="font-bold">TRANSFORMACIÓN DIGITAL GARANTIZADA</span>
+                        </div>
+                        <div class="workflow-badge-glow"></div>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-7xl font-black mb-6 leading-tight workflow-title" style="letter-spacing: -0.03em;">
+                        <span id="hero-title" class="workflow-title-word">Impulsamos tu negocio en el mundo</span> 
+                        <span class="workflow-title-word workflow-title-highlight" id="hero-subtitle">soluciones digitales</span> 
+                        <span id="hero-title-2" class="workflow-title-word">que generan resultados reales</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-300 mb-8 hero-description leading-relaxed" id="hero-description">
+                        Diseño web <strong class="text-electric-blue">premium</strong>, automatización con IA y estrategias de marketing digital que <strong class="text-gold">convierten</strong> visitantes en clientes fieles. Todo en un solo lugar.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8" data-aos="fade-up" data-aos-delay="200">
+                        <a href="#contacto" class="btn-primary px-8 py-4 rounded-lg font-bold text-lg glow-button" id="hero-cta-1">Quiero mi presupuesto</a>
+                        <a href="#portafolio" class="btn-secondary px-8 py-4 rounded-lg font-bold text-lg glass-button" id="hero-cta-2">Ver casos de éxito →</a>
+                    </div>
+                    
+                    <!-- Métricas rápidas -->
+                    <div class="flex flex-wrap gap-6 mt-8">
+                        <div>
+                            <div class="text-2xl font-bold text-transparent bg-clip-text gradient-bg" id="hero-stat-1">+50</div>
+                            <p class="text-sm text-gray-400" id="hero-stat-1-label">Clientes Satisfechos</p>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-green-400" id="hero-stat-2">+150%</div>
+                            <p class="text-sm text-gray-400" id="hero-stat-2-label">ROI Promedio</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Elemento visual sorprendente: Badges flotantes -->
+                    <div class="hero-floating-badges mt-12 relative" data-aos="fade-up" data-aos-delay="400">
+                        <!-- Badge 1: Certificación Google -->
+                        <div class="floating-badge badge-1 glass-card px-5 py-3 rounded-2xl flex items-center gap-3 shadow-lg">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-red-500 flex items-center justify-center text-white font-bold text-lg">G</div>
+                            <div class="flex-1">
+                                <div class="text-xs text-gray-400 uppercase tracking-wide">Certificado</div>
+                                <div class="text-base font-bold text-white">Google Partner</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Badge 2: Meta Business -->
+                        <div class="floating-badge badge-2 glass-card px-5 py-3 rounded-2xl flex items-center gap-3 shadow-lg">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-600 to-blue-400 flex items-center justify-center text-white font-bold text-lg">M</div>
+                            <div class="flex-1">
+                                <div class="text-xs text-gray-400 uppercase tracking-wide">Partner</div>
+                                <div class="text-base font-bold text-white">Meta Business</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Badge 3: Expertise -->
+                        <div class="floating-badge badge-3 glass-card px-5 py-3 rounded-2xl flex items-center gap-3 shadow-lg">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                                <i data-lucide="award" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-xs text-gray-400 uppercase tracking-wide">Experiencia</div>
+                                <div class="text-base font-bold text-white">+5 Años</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Badge 4: IA Expert -->
+                        <div class="floating-badge badge-4 glass-card px-5 py-3 rounded-2xl flex items-center gap-3 shadow-lg">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500 to-cyan-400 flex items-center justify-center">
+                                <i data-lucide="cpu" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-xs text-gray-400 uppercase tracking-wide">Especialistas</div>
+                                <div class="text-base font-bold text-white">IA & Automation</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Partículas decorativas -->
+                        <div class="hero-particles">
+                            <div class="particle particle-1"></div>
+                            <div class="particle particle-2"></div>
+                            <div class="particle particle-3"></div>
+                            <div class="particle particle-4"></div>
+                            <div class="particle particle-5"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Columna derecha: Video / Imagen / Hub -->
+                <div class="lg:block w-full" data-aos="fade-left" data-aos-delay="300" id="hero-right-content">
+                    <!-- El contenido se renderiza dinámicamente desde script.js -->
+                    <!-- Contenedor para video -->
+                    <div id="hero-right-video" class="hidden">
+                        <div class="glass-card rounded-2xl overflow-hidden border border-white/5">
+                            <video id="hero-right-video-element" class="rounded-2xl" autoplay muted loop playsinline style="width: 100%; height: auto; object-fit: cover; object-position: center;">
+                                <source id="hero-right-video-source" src="" type="video/mp4">
+                                Tu navegador no soporta videos HTML5.
+                            </video>
+                        </div>
+                    </div>
+                    <!-- Contenedor para imagen -->
+                    <div id="hero-right-image" class="hidden">
+                        <div class="glass-card rounded-2xl overflow-hidden border border-white/5">
+                            <img id="hero-right-image-element" src="" alt="Hero Image" class="rounded-2xl" style="width: 100%; height: auto; object-fit: cover; object-position: center;">
+                        </div>
+                    </div>
+                    <!-- Contenedor para Hub Interactivo (Sistema Solar) -->
+                    <div id="hero-right-hub" class="hidden w-full">
+                        <div class="glass-card rounded-2xl p-4 md:p-6 border border-white/5">
+                            <div class="hero-hub-wrapper" id="hero-hub-wrapper">
+                                <svg class="hero-hub-connections-svg" id="hero-hub-connections-svg"></svg>
+                                <div class="hero-hub-center" id="hero-hub-center">
+                                    <div class="hero-hub-center-icon" id="hero-hub-center-icon"><i class="fa-solid fa-layer-group"></i></div>
+                                    <div class="hero-hub-center-text" id="hero-hub-center-text">CR<br>Digital</div>
+                                </div>
+                                <div id="hero-hub-items-container"></div>
+                            </div>
+                            <div class="hero-hub-info-panel" id="hero-hub-info-panel">
+                                <h2 class="hero-hub-info-title" id="hero-hub-info-title">Selecciona una Estrategia</h2>
+                                <p class="hero-hub-info-description" id="hero-hub-info-description">Explora cada nodo del sistema para descubrir cómo potenciamos tu marca.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="whyus" class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientWhyUs" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientWhyUs)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientWhyUs)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        <span class="font-bold">NUESTRA VENTAJA COMPETITIVA</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Por qué</span>
+                    <span class="workflow-title-word workflow-title-highlight">elegirnos</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Combinamos <strong class="text-electric-blue">experiencia</strong>, tecnología y <strong class="text-gold">creatividad</strong> para ofrecerte soluciones que realmente funcionan
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Resultados Medibles</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Tecnología de Punta</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="palette" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Diseño Premium</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Entrega Rápida</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="whyus-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" data-aos="fade-up" data-aos-delay="400">
+                <!-- Las tarjetas se renderizan dinámicamente desde script.js -->
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+            <div class="workflow-particle" style="--delay: 1s; --x: 20%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 3s; --x: 90%; --y: 60%;"></div>
+            <div class="workflow-particle" style="--delay: 5s; --x: 40%; --y: 10%;"></div>
+            <div class="workflow-particle" style="--delay: 7s; --x: 60%; --y: 90%;"></div>
+            <div class="workflow-particle" style="--delay: 9s; --x: 15%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradient)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradient)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <!-- Badge animado con efecto holográfico -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                        <span class="font-bold">PROCESO INNOVADOR</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Cómo</span>
+                    <span class="workflow-title-word workflow-title-highlight">transformamos</span>
+                    <span class="workflow-title-word">tu negocio</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Un proceso <strong class="text-electric-blue">probado y transparente</strong> que garantiza resultados <strong class="text-gold">excepcionales</strong> en cada proyecto
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">100% Transparente</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Resultados Garantizados</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Comunicación Constante</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="rocket" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Entrega Rápida</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline 3D con efecto de profundidad -->
+            <div class="workflow-timeline-3d" data-aos="fade-up" data-aos-delay="400">
+                <canvas id="workflow-canvas" class="workflow-canvas"></canvas>
+                <div id="steps-container" class="workflow-steps-container">
+                    <!-- Los pasos se renderizan dinámicamente desde script.js -->
+                </div>
+            </div>
+            
+            <!-- Llamado a la acción final -->
+            <div class="text-center mt-20" data-aos="zoom-in" data-aos-delay="600">
+                <div class="workflow-cta-final inline-block p-8 md:p-10 rounded-3xl border border-white/5 max-w-2xl mx-auto relative overflow-hidden">
+                    <!-- Fondo con glassmorphism mejorado -->
+                    <div class="workflow-cta-bg"></div>
+                    
+                    <!-- Partículas flotantes en el CTA -->
+                    <div class="workflow-cta-particles">
+                        <div class="cta-particle"></div>
+                        <div class="cta-particle"></div>
+                        <div class="cta-particle"></div>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-2xl md:text-3xl font-bold mb-4">
+                            <span class="gradient-text-animated">¿Listo para comenzar?</span>
+                        </h3>
+                        <p class="text-gray-300 mb-6 text-lg">Agenda una consulta gratuita y descubre cómo podemos transformar tu negocio digital</p>
+                        <a href="#contacto" class="workflow-cta-button btn-primary px-8 py-4 rounded-lg font-bold text-lg inline-flex items-center gap-2 glow-button relative overflow-hidden">
+                            <span class="relative z-10 flex items-center gap-2">
+                                <i data-lucide="rocket" class="w-5 h-5"></i>
+                                Agenda tu Consulta Gratis
+                            </span>
+                            <span class="workflow-cta-button-glow"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de garantía (nueva sección separada) -->
+    <section class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientGarantia" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientGarantia)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientGarantia)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                        <span class="font-bold">TU INVERSIÓN PROTEGIDA</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Garantía</span>
+                    <span class="workflow-title-word workflow-title-highlight">Total</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Trabajamos con <strong class="text-electric-blue">confianza</strong> y <strong class="text-gold">transparencia</strong> absoluta
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Garantía 15 días</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Respuesta 24h</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="gift" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Consulta Gratis</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">100% Seguro</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección de garantía y confianza -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto" data-aos="fade-up" data-aos-delay="400">
+                <div class="glass-card p-6 rounded-2xl text-center border border-white/5 hover:border-white/10 transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-electric-blue to-cyan-400 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Garantía de Satisfacción</h4>
+                    <p class="text-gray-400 text-sm">Si no estás satisfecho, te devolvemos tu inversión</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center border border-white/5 hover:border-white/10 transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-gold to-orange-400 flex items-center justify-center">
+                        <i data-lucide="rocket" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Entrega Express</h4>
+                    <p class="text-gray-400 text-sm">Resultados rápidos sin comprometer la calidad</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center border border-white/5 hover:border-white/10 transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-electric-purple to-pink-500 flex items-center justify-center">
+                        <i data-lucide="headphones" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Soporte Continuo</h4>
+                    <p class="text-gray-400 text-sm">Acompañamiento durante y después del proyecto</p>
+                </div>
+            </div>
+            
+            <!-- CTA potente -->
+            <div class="text-center mt-20" data-aos="fade-up" data-aos-delay="500">
+                <div class="max-w-3xl mx-auto glass-card p-8 md:p-12 rounded-3xl border border-white/5 relative overflow-hidden">
+                    <!-- Efecto de luz de fondo -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-electric-blue/10 via-electric-purple/10 to-gold/10 animate-pulse"></div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-2xl md:text-3xl font-bold mb-4">¿Listo para transformar tu negocio?</h3>
+                        <p class="text-gray-300 mb-6">Agenda una consulta gratis y descubre cómo podemos llevar tu marca al siguiente nivel</p>
+                        <a href="#contacto" class="inline-block px-10 py-5 bg-gradient-to-r from-electric-blue via-electric-purple to-gold text-white font-bold rounded-xl text-lg hover:shadow-2xl hover:shadow-electric-blue/50 transition-all duration-300 hover:scale-105 relative overflow-hidden group">
+                            <span class="relative z-10 flex items-center gap-3">
+                                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                                Agenda una Consulta Gratis
+                                <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-2 transition-transform"></i>
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-gold via-electric-purple to-electric-blue opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </a>
+                        <p class="text-xs text-gray-500 mt-4">🎁 Primera consulta 100% gratis • Sin compromiso • Respuesta en 24h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientTools" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientTools)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientTools)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="wrench" class="w-5 h-5"></i>
+                        <span class="font-bold">TECNOLOGÍA DE VANGUARDIA</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Trabajamos con las</span>
+                    <span class="workflow-title-word workflow-title-highlight">mejores herramientas</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Tecnología de <strong class="text-electric-blue">vanguardia</strong> para resultados <strong class="text-gold">excepcionales</strong>
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="package" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Stack Moderno</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Seguridad Garantizada</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Siempre Actualizado</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="rocket" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Alto Rendimiento</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tools-showcase" data-aos="fade-up" data-aos-delay="400">
+                <div id="tools-container" class="flex flex-wrap justify-center items-center gap-8 md:gap-12">
+                    <!-- Las herramientas se renderizan dinámicamente desde script.js -->
+                </div>
+            </div>
+            
+            <!-- Estadísticas adicionales -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="500">
+                <div class="text-center p-6 glass-card rounded-xl">
+                    <div class="text-3xl font-bold gradient-text mb-2">10+</div>
+                    <div class="text-sm text-gray-400">Herramientas Pro</div>
+                </div>
+                <div class="text-center p-6 glass-card rounded-xl">
+                    <div class="text-3xl font-bold gradient-text mb-2">99.9%</div>
+                    <div class="text-sm text-gray-400">Uptime</div>
+                </div>
+                <div class="text-center p-6 glass-card rounded-xl">
+                    <div class="text-3xl font-bold gradient-text mb-2">24/7</div>
+                    <div class="text-sm text-gray-400">Soporte</div>
+                </div>
+                <div class="text-center p-6 glass-card rounded-xl">
+                    <div class="text-3xl font-bold gradient-text mb-2">100%</div>
+                    <div class="text-sm text-gray-400">Actualizado</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientServicios" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientServicios)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientServicios)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                        <span class="font-bold">SOLUCIONES DIGITALES PREMIUM</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Nuestros</span>
+                    <span class="workflow-title-word workflow-title-highlight">Servicios</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Soluciones <strong class="text-electric-blue">integrales</strong> para potenciar tu <strong class="text-gold">presencia digital</strong>
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="globe" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Diseño Web</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">IA y Automatización</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="megaphone" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Marketing Digital</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="video" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Producción Audiovisual</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Swiper Carrusel de Servicios -->
+            <div class="swiper services-swiper" data-aos="fade-up" data-aos-delay="400">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1: Diseño Web -->
+                    <div class="swiper-slide">
+                        <div class="service-card-dark h-full">
+                            <div class="service-icon-container">
+                                <i data-lucide="globe" class="service-icon"></i>
+                            </div>
+                            <h3 class="service-title">Diseño Web Profesional</h3>
+                            <p class="service-description">Landing pages de alta conversión, sitios corporativos y e-commerce completos.</p>
+                            <ul class="service-features">
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Diseño responsive</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>SEO técnico integrado</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Velocidad optimizada</span>
+                                </li>
+                            </ul>
+                            <p class="service-ideal">IDEAL PARA: EMPRESAS ESTABLECIDAS</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2: Automatización IA -->
+                    <div class="swiper-slide">
+                        <div class="service-card-dark h-full">
+                            <div class="service-icon-container">
+                                <i data-lucide="bot" class="service-icon"></i>
+                            </div>
+                            <h3 class="service-title">Automatización con IA</h3>
+                            <p class="service-description">Chatbots inteligentes, automatización de WhatsApp y flujos de trabajo.</p>
+                            <ul class="service-features">
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Chatbots GPT personalizados</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Automatización WhatsApp</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Flujos de trabajo inteligentes</span>
+                                </li>
+                            </ul>
+                            <p class="service-ideal">IDEAL PARA: OPTIMIZAR PROCESOS</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3: Redes Sociales -->
+                    <div class="swiper-slide">
+                        <div class="service-card-dark h-full">
+                            <div class="service-icon-container">
+                                <i data-lucide="share-2" class="service-icon"></i>
+                            </div>
+                            <h3 class="service-title">Gestión de Redes</h3>
+                            <p class="service-description">Estrategia de contenido y community management diseñado para crear comunidades reales.</p>
+                            <ul class="service-features">
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Estrategia de contenidos</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Community Management</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Diseño de posts profesionales</span>
+                                </li>
+                            </ul>
+                            <p class="service-ideal">IDEAL PARA: MARCAS EN CRECIMIENTO</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 4: Publicidad Digital -->
+                    <div class="swiper-slide">
+                        <div class="service-card-dark h-full">
+                            <div class="service-icon-container">
+                                <i data-lucide="rocket" class="service-icon"></i>
+                            </div>
+                            <h3 class="service-title">Publicidad Digital</h3>
+                            <p class="service-description">Campañas de alto rendimiento en Meta y Google Ads enfocadas puramente en el ROI.</p>
+                            <ul class="service-features">
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Meta Ads (FB/IG)</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Google Ads Search</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Remarketing Inteligente</span>
+                                </li>
+                            </ul>
+                            <p class="service-ideal">IDEAL PARA: VENTAS RÁPIDAS</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 5: Branding -->
+                    <div class="swiper-slide">
+                        <div class="service-card-dark h-full">
+                            <div class="service-icon-container">
+                                <i data-lucide="fingerprint" class="service-icon"></i>
+                            </div>
+                            <h3 class="service-title">Identidad Visual</h3>
+                            <p class="service-description">Diseño de logotipos y sistemas visuales que diferencian tu marca de la competencia.</p>
+                            <ul class="service-features">
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Diseño de Logotipo</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Manual de Marca</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Papelería Corporativa</span>
+                                </li>
+                            </ul>
+                            <p class="service-ideal">IDEAL PARA: NUEVAS EMPRESAS</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 6: Audiovisual -->
+                    <div class="swiper-slide">
+                        <div class="service-card-dark h-full">
+                            <div class="service-icon-container">
+                                <i data-lucide="video" class="service-icon"></i>
+                            </div>
+                            <h3 class="service-title">Producción Audiovisual</h3>
+                            <p class="service-description">Edición de videos profesionales, reels y contenido viral para redes sociales.</p>
+                            <ul class="service-features">
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Edición de videos profesionales</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Reels y contenido viral</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Motion graphics y animaciones</span>
+                                </li>
+                            </ul>
+                            <p class="service-ideal">IDEAL PARA: VIDEO MARKETING</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 7: Consultoría Digital -->
+                    <div class="swiper-slide">
+                        <div class="service-card-dark h-full">
+                            <div class="service-icon-container">
+                                <i data-lucide="lightbulb" class="service-icon"></i>
+                            </div>
+                            <h3 class="service-title">Consultoría Digital</h3>
+                            <p class="service-description">Auditoría completa de presencia digital y estrategia de crecimiento personalizada.</p>
+                            <ul class="service-features">
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Auditoría completa de presencia digital</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Estrategia de crecimiento personalizada</span>
+                                </li>
+                                <li class="service-feature-item">
+                                    <i data-lucide="check" class="service-check-icon"></i>
+                                    <span>Capacitación de equipos</span>
+                                </li>
+                            </ul>
+                            <p class="service-ideal">IDEAL PARA: TRANSFORMACIÓN DIGITAL</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Paginación -->
+                <div class="swiper-pagination"></div>
+                
+                <!-- Navegación (flechas) - Solo desktop -->
+                <div class="swiper-button-prev hidden md:flex"></div>
+                <div class="swiper-button-next hidden md:flex"></div>
+            </div>
+            
+            <!-- Consultoría Digital - Tarjeta especial adicional (opcional) -->
+            <div class="mt-12 max-w-4xl mx-auto glass-card rounded-2xl p-8 border border-white/5 hidden" data-aos="fade-up" id="consultoria-extra-card">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-2/3 mb-6 md:mb-0">
+                        <h3 class="text-2xl font-bold mb-3 text-white">Consultoría Digital</h3>
+                        <p class="text-gray-300 mb-4">Auditoría completa de presencia digital y estrategia de crecimiento personalizada.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-300">
+                                <i data-lucide="check" class="text-green-400 mr-2 w-5 h-5"></i>
+                                <span>Auditoría completa de presencia digital</span>
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i data-lucide="check" class="text-green-400 mr-2 w-5 h-5"></i>
+                                <span>Estrategia de crecimiento personalizada</span>
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <i data-lucide="check" class="text-green-400 mr-2 w-5 h-5"></i>
+                                <span>Capacitación de equipos</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/3 text-center">
+                        <a href="#contacto" class="btn-primary px-6 py-3 rounded-lg font-bold glow-button">Solicitar Consultoría</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portafolio" class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientPortafolio" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientPortafolio)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientPortafolio)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        <span class="font-bold">CASOS DE ÉXITO REALES</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Nuestro</span>
+                    <span class="workflow-title-word workflow-title-highlight">Portafolio</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Casos de <strong class="text-electric-blue">éxito</strong> que demuestran nuestro <strong class="text-gold">expertise</strong>
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">+50 Proyectos</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="target" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">100% Satisfacción</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Resultados Medibles</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Crecimiento Comprobado</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up" data-aos-delay="400">
+                <button class="filter-btn px-4 py-2 rounded-full bg-electric-blue text-white font-medium" data-filter="all">Todos</button>
+                <button class="filter-btn px-4 py-2 rounded-full glass-button text-white font-medium" data-filter="web">Web</button>
+                <button class="filter-btn px-4 py-2 rounded-full glass-button text-white font-medium" data-filter="branding">Branding</button>
+                <button class="filter-btn px-4 py-2 rounded-full glass-button text-white font-medium" data-filter="redes">Redes</button>
+                <button class="filter-btn px-4 py-2 rounded-full glass-button text-white font-medium" data-filter="publicidad">Publicidad</button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="portfolio-item glass-card rounded-2xl shadow-md overflow-hidden hover-lift" data-category="web,redes,automatizacion" data-aos="fade-up" data-aos-delay="500">
+                    <div class="h-48 relative overflow-hidden">
+                        <img src="" alt="FitLife Studio" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" id="portfolio-img-0">
+                        <div class="absolute top-4 right-4 glass-card backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded z-10 border border-white/5">Gimnasio</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">FitLife Studio</h3>
+                        <p class="text-gray-300 mb-4">Sitio web corporativo y estrategia de redes sociales para gimnasio premium.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-500/20 text-blue-300 text-xs px-2 py-1 rounded border border-blue-500/30">Diseño Web</span>
+                            <span class="bg-green-500/20 text-green-300 text-xs px-2 py-1 rounded border border-green-500/30">Redes Sociales</span>
+                            <span class="bg-purple-500/20 text-purple-300 text-xs px-2 py-1 rounded border border-purple-500/30">Automatización</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-400">Resultados:</p>
+                                <p class="text-lg font-bold text-green-600">+150% conversiones</p>
+                            </div>
+                            <a href="#" class="text-electric-blue font-medium hover:underline">Ver caso completo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item glass-card rounded-2xl shadow-md overflow-hidden hover-lift" data-category="web,publicidad" data-aos="fade-up" data-aos-delay="600">
+                    <div class="h-48 relative overflow-hidden">
+                        <img src="" alt="TechPro Solutions" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" id="portfolio-img-1">
+                        <div class="absolute top-4 right-4 glass-card backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded z-10 border border-white/5">Software B2B</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">TechPro Solutions</h3>
+                        <p class="text-gray-300 mb-4">Sitio web corporativo y campañas publicitarias para empresa de software.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-500/20 text-blue-300 text-xs px-2 py-1 rounded border border-blue-500/30">Diseño Web</span>
+                            <span class="bg-orange-500/20 text-orange-300 text-xs px-2 py-1 rounded border border-orange-500/30">Publicidad</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-400">Resultados:</p>
+                                <p class="text-lg font-bold text-green-600">+80% leads calificados</p>
+                            </div>
+                            <a href="#" class="text-electric-blue font-medium hover:underline">Ver caso completo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item glass-card rounded-2xl shadow-md overflow-hidden hover-lift" data-category="branding,redes" data-aos="fade-up" data-aos-delay="700">
+                    <div class="h-48 relative overflow-hidden">
+                        <img src="" alt="Café Artesano" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" id="portfolio-img-2">
+                        <div class="absolute top-4 right-4 glass-card backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded z-10 border border-white/5">Cafetería</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Café Artesano</h3>
+                        <p class="text-gray-300 mb-4">Branding completo y gestión de redes sociales para cafetería artesanal.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-500/20 text-purple-300 text-xs px-2 py-1 rounded border border-purple-500/30">Branding</span>
+                            <span class="bg-green-500/20 text-green-300 text-xs px-2 py-1 rounded border border-green-500/30">Redes Sociales</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-400">Resultados:</p>
+                                <p class="text-lg font-bold text-green-600">+100% seguidores</p>
+                            </div>
+                            <a href="#" class="text-electric-blue font-medium hover:underline">Ver caso completo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item glass-card rounded-2xl shadow-md overflow-hidden hover-lift" data-category="web" data-aos="fade-up" data-aos-delay="800">
+                    <div class="h-48 relative overflow-hidden">
+                        <img src="" alt="LegalFirm Pro" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" id="portfolio-img-3">
+                        <div class="absolute top-4 right-4 glass-card backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded z-10 border border-white/5">Estudio jurídico</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">LegalFirm Pro</h3>
+                        <p class="text-gray-300 mb-4">Sitio web profesional con blog integrado para estudio jurídico.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-500/20 text-blue-300 text-xs px-2 py-1 rounded border border-blue-500/30">Diseño Web</span>
+                            <span class="bg-green-500/20 text-green-300 text-xs px-2 py-1 rounded border border-green-500/30">SEO</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-400">Resultados:</p>
+                                <p class="text-lg font-bold text-green-600">+120% consultas</p>
+                            </div>
+                            <a href="#" class="text-electric-blue font-medium hover:underline">Ver caso completo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item glass-card rounded-2xl shadow-md overflow-hidden hover-lift" data-category="web,publicidad" data-aos="fade-up" data-aos-delay="900">
+                    <div class="h-48 relative overflow-hidden">
+                        <img src="" alt="EcoStore" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" id="portfolio-img-4">
+                        <div class="absolute top-4 right-4 glass-card backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded z-10 border border-white/5">E-commerce</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">EcoStore</h3>
+                        <p class="text-gray-300 mb-4">Tienda online y campañas publicitarias para marca de productos sustentables.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-500/20 text-blue-300 text-xs px-2 py-1 rounded border border-blue-500/30">E-commerce</span>
+                            <span class="bg-orange-500/20 text-orange-300 text-xs px-2 py-1 rounded border border-orange-500/30">Publicidad</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-400">Resultados:</p>
+                                <p class="text-lg font-bold text-green-600">+200% ventas</p>
+                            </div>
+                            <a href="#" class="text-electric-blue font-medium hover:underline">Ver caso completo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item glass-card rounded-2xl shadow-md overflow-hidden hover-lift" data-category="web,automatizacion" data-aos="fade-up" data-aos-delay="1000">
+                    <div class="h-48 relative overflow-hidden">
+                        <img src="" alt="ConsultBiz" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" id="portfolio-img-5">
+                        <div class="absolute top-4 right-4 glass-card backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded z-10 border border-white/5">Consultoría</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">ConsultBiz</h3>
+                        <p class="text-gray-300 mb-4">Sitio web y automatización con IA para empresa de consultoría empresarial.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-500/20 text-blue-300 text-xs px-2 py-1 rounded border border-blue-500/30">Diseño Web</span>
+                            <span class="bg-purple-500/20 text-purple-300 text-xs px-2 py-1 rounded border border-purple-500/30">Automatización</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-400">Resultados:</p>
+                                <p class="text-lg font-bold text-green-600">+90% eficiencia</p>
+                            </div>
+                            <a href="#" class="text-electric-blue font-medium hover:underline">Ver caso completo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="planes" class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradient2)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradient2)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                        <span class="font-bold">INVERSIÓN INTELIGENTE</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Planes</span>
+                    <span class="workflow-title-word workflow-title-highlight">y Precios</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Soluciones <strong class="text-electric-blue">adaptadas</strong> a las necesidades de tu negocio con <strong class="text-gold">resultados garantizados</strong>
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Sin Permanencia</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">ROI Garantizado</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="gift" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Consulta Gratis</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Inicio Rápido</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="plans-container" class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto" data-aos="fade-up" data-aos-delay="400">
+                <!-- Los planes se renderizan dinámicamente desde script.js -->
+            </div>
+            
+            <div class="mt-20 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="500">
+                <h3 class="text-3xl md:text-4xl font-bold text-center mb-12 workflow-title">
+                    <span class="workflow-title-word">Comparativa</span>
+                    <span class="workflow-title-word workflow-title-highlight">Detallada</span>
+                </h3>
+                <div class="glass-card rounded-3xl shadow-2xl overflow-hidden border border-white/10">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-white/5">
+                                <th class="py-4 px-6 text-left text-white">Característica</th>
+                                <th class="py-4 px-6 text-center text-white">Emprendedor</th>
+                                <th class="py-4 px-6 text-center text-white">Profesional</th>
+                                <th class="py-4 px-6 text-center">Enterprise</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4 px-6">Páginas web</td>
+                                <td class="py-4 px-6 text-center">1</td>
+                                <td class="py-4 px-6 text-center">6</td>
+                                <td class="py-4 px-6 text-center">Ilimitadas</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4 px-6">SEO</td>
+                                <td class="py-4 px-6 text-center">Básico</td>
+                                <td class="py-4 px-6 text-center">Avanzado</td>
+                                <td class="py-4 px-6 text-center">Completo</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4 px-6">Chatbot IA</td>
+                                <td class="py-4 px-6 text-center">✗</td>
+                                <td class="py-4 px-6 text-center">✓</td>
+                                <td class="py-4 px-6 text-center">✓</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4 px-6">E-commerce</td>
+                                <td class="py-4 px-6 text-center">✗</td>
+                                <td class="py-4 px-6 text-center">Opcional</td>
+                                <td class="py-4 px-6 text-center">✓</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-4 px-6">Soporte</td>
+                                <td class="py-4 px-6 text-center">1 mes</td>
+                                <td class="py-4 px-6 text-center">3 meses</td>
+                                <td class="py-4 px-6 text-center">24/7</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6">Account Manager</td>
+                                <td class="py-4 px-6 text-center">✗</td>
+                                <td class="py-4 px-6 text-center">✗</td>
+                                <td class="py-4 px-6 text-center">✓</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Llamado a la acción final épico -->
+            <div class="text-center mt-20" data-aos="zoom-in" data-aos-delay="600">
+                <div class="workflow-cta-final inline-block p-8 md:p-10 rounded-3xl border border-white/5 max-w-3xl mx-auto relative overflow-hidden">
+                    <!-- Fondo con glassmorphism mejorado -->
+                    <div class="workflow-cta-bg"></div>
+                    
+                    <!-- Partículas flotantes en el CTA -->
+                    <div class="workflow-cta-particles">
+                        <div class="workflow-cta-particle" style="--delay: 0s; --duration: 8s;"></div>
+                        <div class="workflow-cta-particle" style="--delay: 2s; --duration: 10s;"></div>
+                        <div class="workflow-cta-particle" style="--delay: 4s; --duration: 12s;"></div>
+                        <div class="workflow-cta-particle" style="--delay: 1s; --duration: 9s;"></div>
+                        <div class="workflow-cta-particle" style="--delay: 3s; --duration: 11s;"></div>
+                        <div class="workflow-cta-particle" style="--delay: 5s; --duration: 13s;"></div>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <!-- Icono principal con animación -->
+                        <div class="workflow-cta-icon mb-6">
+                            <div class="workflow-cta-icon-ring workflow-cta-icon-ring-1"></div>
+                            <div class="workflow-cta-icon-ring workflow-cta-icon-ring-2"></div>
+                            <div class="workflow-cta-icon-ring workflow-cta-icon-ring-3"></div>
+                            <div class="workflow-cta-icon-center">
+                                <i data-lucide="sparkles" class="w-10 h-10"></i>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-3xl md:text-4xl lg:text-5xl font-black mb-4 text-white">
+                            ¿No sabes qué <span class="workflow-title-highlight">plan elegir?</span>
+                        </h3>
+                        <p class="text-lg md:text-xl text-gray-300 mb-8 leading-relaxed max-w-2xl mx-auto">
+                            Realiza nuestro <strong class="text-electric-blue">test rápido</strong> o agenda una <strong class="text-gold">consulta gratuita</strong> con nuestros expertos
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                            <button id="planTestButton" class="workflow-cta-button workflow-cta-button-secondary group px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                                <i data-lucide="clipboard-check" class="w-5 h-5 inline-block mr-2 group-hover:rotate-12 transition-transform"></i>
+                                Test rápido de planes
+                            </button>
+                            <a href="#contacto" class="workflow-cta-button workflow-cta-button-primary group px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                                <i data-lucide="calendar" class="w-5 h-5 inline-block mr-2 group-hover:rotate-12 transition-transform"></i>
+                                Consulta gratuita
+                            </a>
+                        </div>
+                        
+                        <!-- Stats mini en el CTA -->
+                        <div class="flex flex-wrap justify-center gap-6 mt-8 pt-8 border-t border-white/10">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-electric-blue">15 min</div>
+                                <div class="text-sm text-gray-400">Respuesta rápida</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-gold">100%</div>
+                                <div class="text-sm text-gray-400">Gratis y sin compromiso</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-electric-purple">+50</div>
+                                <div class="text-sm text-gray-400">Clientes satisfechos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Garantía épica -->
+            <div id="guarantee-section" class="mt-16 relative" data-aos="fade-up" data-aos-delay="700">
+                <div class="glass-card border-2 border-emerald-500/30 rounded-3xl p-8 md:p-10 text-center relative overflow-hidden">
+                    <!-- Brillo de fondo -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent pointer-events-none"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex flex-col md:flex-row items-center justify-center mb-6 gap-6">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/50 animate-pulse-slow flex-shrink-0">
+                                <i data-lucide="shield-check" class="w-10 h-10 text-white"></i>
+                            </div>
+                            <div class="text-center md:text-left max-w-2xl">
+                                <h3 class="text-2xl md:text-3xl font-bold mb-3 text-white" id="guarantee-title">Garantía de Satisfacción</h3>
+                                <p class="text-base md:text-lg text-gray-300 leading-relaxed" id="guarantee-description">Si no estás satisfecho con nuestros servicios durante los primeros 15 días, te devolvemos tu dinero.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Features de la garantía -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 pt-8 border-t border-emerald-500/20">
+                            <div class="flex items-center justify-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                                    <i data-lucide="check" class="w-5 h-5 text-emerald-400"></i>
+                                </div>
+                                <span class="text-gray-300">Sin riesgos</span>
+                            </div>
+                            <div class="flex items-center justify-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                                    <i data-lucide="clock" class="w-5 h-5 text-emerald-400"></i>
+                                </div>
+                                <span class="text-gray-300">15 días de garantía</span>
+                            </div>
+                            <div class="flex items-center justify-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                                    <i data-lucide="dollar-sign" class="w-5 h-5 text-emerald-400"></i>
+                                </div>
+                                <span class="text-gray-300">Reembolso completo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientNosotros" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientNosotros)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientNosotros)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                        <span class="font-bold">NUESTRO ADN DIGITAL</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Sobre</span>
+                    <span class="workflow-title-word workflow-title-highlight">Nosotros</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    La <strong class="text-electric-blue">historia</strong> y <strong class="text-gold">valores</strong> detrás de CR Digital Marketing
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">+50 Proyectos</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Desde 2020</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="target" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Enfoque en Resultados</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Atención Personalizada</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="400">
+                <div class="glass-card rounded-2xl shadow-md p-8 mb-12">
+                    <h3 class="text-2xl font-bold mb-6">Nuestra historia</h3>
+                    <p class="text-gray-300 mb-4">
+                        En CR Digital Marketing creemos que cada negocio merece una presencia digital de primer nivel, independientemente de su tamaño o presupuesto. Nuestra agencia nació en 2020 con la misión de democratizar el acceso a soluciones digitales profesionales.
+                    </p>
+                    <p class="text-gray-300">
+                        Comenzamos como un pequeño equipo de especialistas en marketing y desarrollo web, y hoy somos una agencia consolidada con experiencia en más de 50 proyectos exitosos. Nuestro enfoque siempre ha sido el mismo: entender profundamente las necesidades de cada cliente y ofrecer soluciones personalizadas que generen resultados tangibles.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="500">
+                        <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="target" class="text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Misión</h3>
+                        <p class="text-gray-300">Democratizar el acceso a soluciones digitales profesionales, ayudando a empresas de todos los tamaños a crecer en el mundo digital.</p>
+                    </div>
+                    
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="600">
+                        <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="eye" class="text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Visión</h3>
+                        <p class="text-gray-300">Ser la agencia referente en transformación digital para PYMES en Latinoamérica.</p>
+                    </div>
+                    
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="700">
+                        <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="heart" class="text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Valores</h3>
+                        <ul class="text-gray-300 text-left list-disc pl-5">
+                            <li>Enfoque en resultados</li>
+                            <li>Innovación constante</li>
+                            <li>Transparencia total</li>
+                            <li>Excelencia en servicio</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl shadow-md p-8 mb-12" data-aos="fade-up" data-aos-delay="800">
+                    <h3 class="text-2xl font-bold mb-6">¿Por qué CR Digital?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <i data-lucide="award" class="text-electric-blue mr-3 mt-1 w-5 h-5"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Experiencia comprobada</h4>
+                                <p class="text-gray-300">+50 proyectos completados con resultados medibles.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="users" class="text-electric-blue mr-3 mt-1 w-5 h-5"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Equipo multidisciplinario</h4>
+                                <p class="text-gray-300">Especialistas en diseño, desarrollo, marketing y IA.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="zap" class="text-electric-blue mr-3 mt-1 w-5 h-5"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Metodología ágil</h4>
+                                <p class="text-gray-300">Procesos optimizados para entregas rápidas y de calidad.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="dollar-sign" class="text-electric-blue mr-3 mt-1 w-5 h-5"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Precios competitivos</h4>
+                                <p class="text-gray-300">Soluciones de alta calidad a precios accesibles.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="user-check" class="text-electric-blue mr-3 mt-1 w-5 h-5"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Atención personalizada</h4>
+                                <p class="text-gray-300">Cada cliente tiene un account manager dedicado.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-12" data-aos="fade-up" data-aos-delay="900">
+                    <h3 class="text-2xl font-bold text-center mb-8">Nuestro Equipo</h3>
+                    <div id="team-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- El equipo se renderiza dinámicamente desde script.js -->
+                    </div>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="1000">
+                    <blockquote class="text-2xl font-bold italic text-gray-700 max-w-3xl mx-auto">
+                        "No solo creamos sitios web. Construimos experiencias digitales que convierten visitantes en clientes."
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonios" class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientTestimonios" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientTestimonios)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientTestimonios)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="star" class="w-5 h-5"></i>
+                        <span class="font-bold">HISTORIAS DE ÉXITO</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Lo que dicen</span>
+                    <span class="workflow-title-word workflow-title-highlight">nuestros clientes</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Testimonios <strong class="text-electric-blue">reales</strong> de empresas que han <strong class="text-gold">transformado</strong> su presencia digital con nosotros
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="star" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">4.9/5 Satisfacción</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="users-2" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">+50 Clientes Felices</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="thumbs-up" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">100% Recomendados</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Resultados Medibles</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="testimonials-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto" data-aos="fade-up" data-aos-delay="400">
+                <!-- Los testimonios se renderizan dinámicamente desde script.js -->
+            </div>
+            
+            <div class="mt-12 text-center" data-aos="fade-up" data-aos-delay="500">
+                <div id="testimonials-rating-section" class="glass-card border border-white/5 rounded-2xl p-8 inline-block">
+                    <p class="text-xl font-bold mb-2 text-white">Promedio de satisfacción: <span class="text-electric-blue">4.9/5</span></p>
+                    <a href="#" class="text-electric-blue font-medium hover:underline flex items-center justify-center">
+                        <i data-lucide="external-link" class="w-4 h-4 mr-2"></i>
+                        Lee más testimonios en Google
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog" class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientBlog" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientBlog)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientBlog)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                        <span class="font-bold">CONOCIMIENTO DIGITAL</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Blog</span>
+                    <span class="workflow-title-word workflow-title-highlight">& Recursos</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Artículos y consejos para <strong class="text-electric-blue">impulsar</strong> tu negocio en el <strong class="text-gold">mundo digital</strong>
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="newspaper" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Artículos Semanales</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Tips Prácticos</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Casos de Estudio</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Recursos Gratis</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="glass-card rounded-2xl shadow-md overflow-hidden hover-lift" data-aos="fade-up" data-aos-delay="400">
+                    <div class="h-48 bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center">
+                        <span class="text-white text-xl font-bold">Tendencias 2025</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">5 tendencias de marketing digital para 2025</h3>
+                        <p class="text-gray-300 mb-4">Descubre las tendencias que marcarán el futuro del marketing digital, desde IA hasta automatización avanzada.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Tiempo de lectura: 5 min</span>
+                            <a href="#" class="text-electric-blue font-medium hover:underline">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl shadow-md overflow-hidden hover-lift" data-aos="fade-up" data-aos-delay="500">
+                    <div class="h-48 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center">
+                        <span class="text-white text-xl font-bold">Conversiones</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Cómo aumentar conversiones en tu sitio web</h3>
+                        <p class="text-gray-300 mb-4">Tips prácticos de UX y copywriting para transformar visitantes en clientes.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Tiempo de lectura: 7 min</span>
+                            <a href="#" class="text-electric-blue font-medium hover:underline">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl shadow-md overflow-hidden hover-lift" data-aos="fade-up" data-aos-delay="600">
+                    <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center">
+                        <span class="text-white text-xl font-bold">Automatización</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">¿Por qué tu negocio necesita automatización?</h3>
+                        <p class="text-gray-300 mb-4">Casos de uso y beneficios de implementar procesos automatizados en tu empresa.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-400">Tiempo de lectura: 6 min</span>
+                            <a href="#" class="text-electric-blue font-medium hover:underline">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center" data-aos="fade-up" data-aos-delay="700">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Categorías</h3>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#" class="px-4 py-2 glass-button rounded-full text-white">Marketing Digital</a>
+                        <a href="#" class="px-4 py-2 glass-button rounded-full text-white">Diseño Web</a>
+                        <a href="#" class="px-4 py-2 glass-button rounded-full text-white">Automatización</a>
+                        <a href="#" class="px-4 py-2 glass-button rounded-full text-white">Casos de éxito</a>
+                    </div>
+                </div>
+                
+                <div class="glass-card border border-white/5 rounded-2xl p-8 max-w-2xl mx-auto relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold mb-4 text-white">¿Quieres implementar esto en tu negocio?</h3>
+                        <p class="text-gray-300 mb-6">Nuestros expertos pueden ayudarte a aplicar estas estrategias en tu empresa.</p>
+                        <a href="#contacto" class="btn-primary px-6 py-3 rounded-lg font-medium inline-flex items-center gap-2">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            Hablemos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientFAQ" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientFAQ)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientFAQ)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="help-circle" class="w-5 h-5"></i>
+                        <span class="font-bold">RESOLVEMOS TUS DUDAS</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word">Preguntas</span>
+                    <span class="workflow-title-word workflow-title-highlight">Frecuentes</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Resolvemos tus <strong class="text-electric-blue">dudas</strong> más <strong class="text-gold">comunes</strong>
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Respuesta Inmediata</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Atención 24/7</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Soluciones Claras</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="headphones" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Soporte Experto</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="400">
+                <div class="glass-card rounded-2xl shadow-md p-6 mb-6">
+                    <button class="faq-question w-full text-left flex justify-between items-center">
+                        <h3 class="text-xl font-bold">¿Cuánto tiempo tarda un proyecto web?</h3>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-300 hidden">
+                        <p>El tiempo de desarrollo varía según la complejidad del proyecto. Generalmente, un sitio web básico toma entre 2-3 semanas, mientras que proyectos más complejos como e-commerce pueden requerir 4-6 semanas. Trabajamos con metodologías ágiles para garantizar entregas rápidas sin comprometer la calidad.</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl shadow-md p-6 mb-6">
+                    <button class="faq-question w-full text-left flex justify-between items-center">
+                        <h3 class="text-xl font-bold">¿Ofrecen planes de pago?</h3>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-300 hidden">
+                        <p>Sí, entendemos que cada negocio tiene necesidades financieras diferentes. Ofrecemos planes de pago flexibles que se adaptan a tu presupuesto. Trabajamos con pagos por etapa para proyectos web y planes mensuales para servicios continuos como gestión de redes sociales y publicidad.</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl shadow-md p-6 mb-6">
+                    <button class="faq-question w-full text-left flex justify-between items-center">
+                        <h3 class="text-xl font-bold">¿Dan soporte post-lanzamiento?</h3>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-300 hidden">
+                        <p>Absolutamente. Todos nuestros planes incluyen un período de soporte post-lanzamiento. El Plan Emprendedor incluye 1 mes de soporte, el Plan Profesional 3 meses, y el Plan Enterprise ofrece soporte prioritario 24/7. Además, ofrecemos planes de mantenimiento mensual para asegurar que tu sitio web siempre funcione de manera óptima.</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl shadow-md p-6 mb-6">
+                    <button class="faq-question w-full text-left flex justify-between items-center">
+                        <h3 class="text-xl font-bold">¿Trabajan con empresas fuera del país?</h3>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-300 hidden">
+                        <p>Sí, trabajamos 100% de forma remota con clientes en toda Latinoamérica y España. Utilizamos herramientas de comunicación como Zoom, Google Meet y WhatsApp para mantener una comunicación fluida sin importar la ubicación. Hemos completado exitosamente proyectos para clientes en México, Colombia, Argentina, Chile, España y más.</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl shadow-md p-6 mb-6">
+                    <button class="faq-question w-full text-left flex justify-between items-center">
+                        <h3 class="text-xl font-bold">¿Necesito conocimientos técnicos?</h3>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-300 hidden">
+                        <p>No es necesario. Nos encargamos de todos los aspectos técnicos del proyecto. Sin embargo, ofrecemos capacitación básica para que puedas gestionar contenido simple en tu sitio web si así lo deseas. Nuestro objetivo es que te enfoques en tu negocio mientras nosotros nos ocupamos de la parte digital.</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl shadow-md p-6">
+                    <button class="faq-question w-full text-left flex justify-between items-center">
+                        <h3 class="text-xl font-bold">¿Puedo hacer cambios después del lanzamiento?</h3>
+                        <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-300 hidden">
+                        <p>Sí, ofrecemos flexibilidad para realizar cambios después del lanzamiento. Los cambios menores durante el período de soporte incluido son gratuitos. Para modificaciones más sustanciales, ofrecemos planes de mantenimiento mensual que incluyen un número determinado de horas de desarrollo cada mes. También puedes contratar horas adicionales según tus necesidades.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-20 bg-dark-bg relative overflow-hidden workflow-section">
+        <!-- Fondo holográfico animado -->
+        <div class="workflow-hologram-bg">
+            <div class="hologram-layer hologram-layer-1"></div>
+            <div class="hologram-layer hologram-layer-2"></div>
+            <div class="hologram-layer hologram-layer-3"></div>
+        </div>
+        
+        <!-- Partículas flotantes -->
+        <div class="workflow-particles">
+            <div class="workflow-particle" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+            <div class="workflow-particle" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+            <div class="workflow-particle" style="--delay: 4s; --x: 30%; --y: 70%;"></div>
+            <div class="workflow-particle" style="--delay: 6s; --x: 70%; --y: 50%;"></div>
+            <div class="workflow-particle" style="--delay: 8s; --x: 50%; --y: 80%;"></div>
+        </div>
+        
+        <!-- Líneas de energía -->
+        <svg class="workflow-energy-lines" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="energyGradientContacto" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#00D9FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9333EA;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path class="energy-line energy-line-1" d="M 0,100 Q 300,50 600,100 T 1200,100" stroke="url(#energyGradientContacto)" stroke-width="2" fill="none"/>
+            <path class="energy-line energy-line-2" d="M 0,200 Q 300,150 600,200 T 1200,200" stroke="url(#energyGradientContacto)" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <!-- Badge animado -->
+                <div class="workflow-badge" data-aos="zoom-in">
+                    <div class="workflow-badge-inner">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        <span class="font-bold">HABLEMOS DE TU PROYECTO</span>
+                    </div>
+                    <div class="workflow-badge-glow"></div>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-center mb-6 workflow-title" data-aos="fade-up" data-aos-delay="100">
+                    <span class="workflow-title-word workflow-title-highlight">Contáctanos</span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-gray-300 text-center max-w-4xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                    Estamos <strong class="text-electric-blue">listos</strong> para impulsar tu negocio al <strong class="text-gold">siguiente nivel</strong>
+                </p>
+                
+                <!-- Stats rápidos -->
+                <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Respuesta en 24h</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-gold">
+                            <i data-lucide="gift" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Consulta Gratis</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-purple">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Sin Compromiso</span>
+                    </div>
+                    <div class="workflow-stat">
+                        <div class="workflow-stat-icon workflow-stat-icon-green">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                        </div>
+                        <span class="workflow-stat-text">Agenda Tu Cita</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="glass-card rounded-2xl shadow-md p-8" data-aos="fade-up" data-aos-delay="400">
+                    <h3 class="text-2xl font-bold mb-6">Envíanos tu consulta</h3>
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Nombre completo *</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue">
+                            </div>
+                            <div>
+                                <label for="company" class="block text-gray-700 font-medium mb-2">Empresa/Negocio *</label>
+                                <input type="text" id="company" name="company" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="whatsapp" class="block text-gray-700 font-medium mb-2">WhatsApp *</label>
+                                <input type="tel" id="whatsapp" name="whatsapp" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email *</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="service" class="block text-gray-700 font-medium mb-2">¿Qué servicio te interesa? *</label>
+                            <select id="service" name="service" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue">
+                                <option value="">Selecciona un servicio</option>
+                                <option value="web">Diseño Web Profesional</option>
+                                <option value="ia">Automatización con IA</option>
+                                <option value="redes">Gestión de Redes Sociales</option>
+                                <option value="publicidad">Publicidad Digital</option>
+                                <option value="branding">Branding e Identidad Visual</option>
+                                <option value="video">Producción Audiovisual</option>
+                                <option value="consultoria">Consultoría Digital</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="budget" class="block text-gray-700 font-medium mb-2">Presupuesto aproximado (Opcional)</label>
+                            <select id="budget" name="budget" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue">
+                                <option value="">Selecciona un rango</option>
+                                <option value="500-1000">$500 - $1,000</option>
+                                <option value="1000-2500">$1,000 - $2,500</option>
+                                <option value="2500-5000">$2,500 - $5,000</option>
+                                <option value="5000+">Más de $5,000</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Mensaje/Detalles del proyecto *</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue"></textarea>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <input type="checkbox" id="newsletter" name="newsletter" class="mt-1 mr-3">
+                            <label for="newsletter" class="text-gray-700">Acepto recibir comunicaciones de CR Digital Marketing</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-primary py-3 rounded-lg font-bold text-lg">Enviar consulta</button>
+                    </form>
+                </div>
+                
+                <div data-aos="fade-up" data-aos-delay="500">
+                    <h3 class="text-2xl font-bold mb-6">Información de contacto</h3>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start">
+                            <i data-lucide="mail" class="text-electric-blue mr-4 mt-1 w-5 h-5"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Email</h4>
+                                <p class="text-gray-300">disewebtalle@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i data-lucide="phone" class="text-electric-blue mr-4 mt-1 w-5 h-5"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">WhatsApp</h4>
+                                <a href="https://wa.me/5493804561541" target="_blank" class="text-gray-300 hover:text-green-400 transition">+54 9 3804 56-1541</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i data-lucide="clock" class="text-electric-blue mr-4 mt-1 w-5 h-5"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Horario de atención</h4>
+                                <p class="text-gray-300">Lun-Vie 9:00-18:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i data-lucide="map-pin" class="text-electric-blue mr-4 mt-1 w-5 h-5"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Ubicación</h4>
+                                <p class="text-gray-300" id="contact-address">Ciudad, País</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card border border-white/5 rounded-2xl p-6 mb-8">
+                        <h4 class="font-bold mb-4 text-white">¿Prefieres otro método de contacto?</h4>
+                        <div class="space-y-4">
+                            <a href="https://wa.me/5493804561541" target="_blank" class="flex items-center justify-center w-full bg-green-500 text-white py-3 rounded-lg font-medium hover:bg-green-600 transition">
+                                <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i>
+                                Escríbenos por WhatsApp
+                            </a>
+                            <a href="https://www.instagram.com/_crdigital_" target="_blank" class="flex items-center justify-center w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-medium hover:from-purple-700 hover:to-pink-700 transition">
+                                <i data-lucide="instagram" class="w-5 h-5 mr-2"></i>
+                                Síguenos en Instagram
+                            </a>
+                            <a href="https://calendly.com/disewebtalle" target="_blank" class="flex items-center justify-center w-full btn-secondary py-3 rounded-lg font-medium">
+                                <i data-lucide="video" class="w-5 h-5 mr-2"></i>
+                                Agendar videollamada
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card border border-white/5 rounded-2xl p-6">
+                        <h4 class="font-bold mb-4 text-white">Síguenos en nuestras redes</h4>
+                        <div class="flex space-x-4 justify-center">
+                            <a href="https://wa.me/5493804561541" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-green-500/20 hover:bg-green-500/30 flex items-center justify-center text-green-400 hover:text-green-300 transition" aria-label="WhatsApp">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            </a>
+                            <a href="https://www.instagram.com/_crdigital_" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-pink-500/20 hover:bg-pink-500/30 flex items-center justify-center text-pink-400 hover:text-pink-300 transition" aria-label="Instagram">
+                                <i data-lucide="instagram" class="w-6 h-6"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl shadow-md p-6">
+                        <h4 class="font-bold mb-4">Nuestra ubicación</h4>
+                        <div id="maps-container" class="h-64 bg-gray-200 rounded-lg overflow-hidden">
+                            <div class="h-full w-full flex items-center justify-center">
+                                <p class="text-gray-400">Mapa de Google Maps integrado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-primary-black text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <a href="#inicio" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center overflow-hidden">
+                            <!-- Imagen del logo en el footer -->
+                            <img id="footer-logo-img"
+                                 src=""
+                                 alt="Logo CR Digital"
+                                 class="w-full h-full object-cover hidden">
+                    
+                            <!-- Texto de respaldo -->
+                            <span id="footer-logo-fallback" class="text-white font-bold text-lg">
+                                CR
+                            </span>
+                        </div>
+                    
+                        <span class="text-xl font-bold" id="footer-brand">CR Digital Marketing</span>
+                    </a>                    
+                    
+                    <p class="text-gray-400 mb-6">
+                        Transformamos tu presencia digital en resultados reales con soluciones integrales de marketing digital.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/5493804561541" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-green-500 transition" aria-label="WhatsApp">
+                            <i data-lucide="message-circle"></i>
+                        </a>
+                        <a href="https://www.instagram.com/_crdigital_" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-pink-500 transition" aria-label="Instagram">
+                            <i data-lucide="instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition" aria-label="Facebook">
+                            <i data-lucide="facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-600 transition" aria-label="LinkedIn">
+                            <i data-lucide="linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-red-500 transition" aria-label="YouTube">
+                            <i data-lucide="youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Enlaces rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition">Inicio</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-white transition">Servicios</a></li>
+                        <li><a href="#portafolio" class="text-gray-400 hover:text-white transition">Portafolio</a></li>
+                        <li><a href="#planes" class="text-gray-400 hover:text-white transition">Planes y Precios</a></li>
+                        <li><a href="#nosotros" class="text-gray-400 hover:text-white transition">Sobre Nosotros</a></li>
+                        <li><a href="#testimonios" class="text-gray-400 hover:text-white transition">Testimonios</a></li>
+                        <li><a href="#blog" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="#contacto" class="text-gray-400 hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Servicios</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Diseño Web</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Automatización con IA</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Gestión de Redes</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Publicidad Digital</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Branding</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Producción Audiovisual</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Consultoría Digital</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Suscríbete para recibir tips semanales de marketing digital.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Tu email" class="px-4 py-2 rounded-l-lg w-full bg-white/10 text-white border border-white/10 focus:outline-none focus:border-white/20">
+                        <button type="submit" class="bg-electric-blue text-white px-4 py-2 rounded-r-lg font-medium">Suscribir</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2025 CR Digital Marketing. Todos los derechos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm">Términos de servicio</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm">Política de privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Chatbot Asesor IA -->
+    <div id="chatbotModal" class="chatbot-modal hidden">
+        <div class="chatbot-overlay"></div>
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                        <i data-lucide="bot" class="text-white w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg">Asesor IA</h3>
+                        <p class="text-white/80 text-xs">Te ayudo a encontrar el plan ideal</p>
+                    </div>
+                </div>
+                <button id="closeChatbot" class="chatbot-close-btn">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages">
+                <!-- Los mensajes se generan dinámicamente -->
+            </div>
+            
+            <div class="chatbot-typing" id="chatbotTyping" style="display: none;">
+                <div class="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            
+            <div class="chatbot-options" id="chatbotOptions">
+                <!-- Las opciones se generan dinámicamente -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Botón flotante de WhatsApp estilo épico -->
+    <a href="https://wa.me/5493804561541" target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <div class="whatsapp-float-inner">
+            <div class="whatsapp-pulse"></div>
+            <div class="whatsapp-glow"></div>
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="currentColor"/>
+                <path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652c1.746.943 3.71 1.444 5.71 1.447h.006c6.585 0 11.946-5.336 11.949-11.896 0-3.176-1.24-6.165-3.48-8.4zm-8.475 18.298h-.005c-1.774 0-3.513-.477-5.031-1.378l-.361-.214-3.741.98 1.001-3.648-.235-.374c-.99-1.574-1.512-3.393-1.512-5.26.003-5.45 4.437-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.993c-.003 5.45-4.437 9.887-9.885 9.887z" fill="currentColor"/>
+            </svg>
+            <span class="whatsapp-tooltip">¿Necesitas ayuda?</span>
+        </div>
+    </a>
+    
+    <script src="script.js"></script>
+</body>
+</html>
